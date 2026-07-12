@@ -1,0 +1,533 @@
+#!/usr/bin/perl
+#(Be sure the above points to your OS's perl)
+#
+# ganttcal
+#
+#   Calendar used to display ganttproject tasks.
+#
+#
+# INPUT PARAMETERS
+#   
+#   - file    : name of the ganttproject file. default is ganttcal
+#   - year    : the year to start on. default is the current year.
+#   - start   : the month to start on. default is the current month.
+#   - months  : the number of months to display (including the starting month). default is 3.
+#
+#
+# NOTES:
+#   
+# * All tasks are assumed to have two parent tasks, and the name of the parent tasks are
+#   used as a prefix to the task in the calendar output. Therefore, top-level tasks in
+#   your ganttproject that have only 1 or 0 children do not show up on the calendar.
+#   One way to handle those one-off tasks is to put them into a "Misc" top-level task.
+#
+# * For events to display nicely, they need to be relatively short. If you have a task
+#   that is more than about 20 characters, give it a short title followed by a comma 
+#   and the rest of the description. for example:
+#   
+#   Change: Do a thorough review of the bluelines and copyedit if necessary
+#   To:     Review bluelines, be thorough and copyedit if necessary
+#
+#   It will display in the calendar cell as: [> Review bluelines >
+#   with the text after the comma as hover help. Cells with hover help display text in
+#   blue.
+#  
+# * Weekends are taken into account when calculating durations, but holidays are not.
+#   An end date that follows a holiday might not align with your ganttproject end date.
+#
+
+
+#
+# REQUIRED MODULES
+#
+
+# The CPAN.org calendar object, without which this script would cease to be.
+use HTML::CalendarMonthSimple;
+use Date::Calc qw( Add_Delta_Days Day_of_Week );
+
+# XML-XPath beats XML-simple or XML-XSLT hands-down and is actually supported, unlike XML-XQL,
+# which is also nice but can be hell to install depending on your perl version.
+use XML::XPath;
+
+#
+# DEBUGGING STUFF
+#
+
+#use Data::Dumper;
+
+# When debugging, you can assign to $ERR{'some_name'} in strategic locations.
+# It's displayed at the bottom of the HTML page when $DEBUG is set to 1.
+# For hashes, arrays, objects, uncomment 'use Data::Dumper' and display with
+# Dumper(x)
+$DEBUG = 0;
+
+# If script doesn't work, I want to see errors immediately.
+$| = 1; # unbuffered
+print "Content-type: text/html\n\n";
+open STDERR, ">&STDOUT" or die "Can't dup STDOUT: $!";
+
+
+#
+# GET THE URL DATA (if any)
+#
+
+%in = read_form_input();
+
+require './ganttcalsetup.pl';
+
+if ($in{project}) {
+  $ganttproject_file = $sharepath . $in{project} . '.gan';
+  $ganttproject_web = $webpath . $in{project} . '.html';
+} else {
+  $ganttproject_file = $sharepath . $defaultproj . '.gan';
+  $ganttproject_web = $webpath . $defaultproj . '.html';
+}
+
+sub read_form_input { # To read CGI input. For the latest version
+                      # of this subroutine see Steve Brenner's page at
+                      # http://www.bio.cam.ac.uk/web/form.html
+                     
+  local ($buffer, @pairs, $pair, $name, $value, %FORM);
+
+  # Read in text
+  $ENV{'REQUEST_METHOD'} =~ tr/a-z/A-Z/;
+  if ($ENV{'REQUEST_METHOD'} eq "POST") {
+    read(STDIN, $buffer, $ENV{'CONTENT_LENGTH'});
+  } else { # eq GET
+    $buffer = $ENV{'QUERY_STRING'};
+  }
+
+  # Split information into name/value pairs
+  @pairs = split(/&/, $buffer);
+  foreach $pair (@pairs) {
+    ($name, $value) = split(/=/, $pair);
+    $value =~ tr/+/ /;
+    $value =~ s/%(..)/pack("C", hex($1))/eg;
+    $FORM{$name} = $value;
+  }
+  %FORM;
+}
+
+
+#
+# GET THE GANTTPROJECT TASKS
+#
+#   And read them into %events{Year}{Month}{Day} hash to be used when
+#   adding the events to the calendar below.
+#
+#   To conserve space on the calendar, any text after the first
+#   comma is included as hover text.
+#
+my %events = ();
+ 
+my $p = XML::XPath->new(filename => $ganttproject_file );
+my $rnodes = $p->find("//resources/resource");
+my $anodes = $p->find("//allocations/allocation");
+my $tasks = $p->find("//task/task/task");
+my $proj = $p->find("/project");
+my $project_name = $proj->get_node(1)->getAttribute('name');
+my %resources = ();
+my %allocations = ();
+my %bydate = ();
+
+foreach my $res ($rnodes->get_nodelist) {
+  my $rid = $res->getAttribute("id");
+  my $rname = $res->getAttribute("name");
+  $resources{$rid} = "$rname";
+}
+
+foreach my $alloc ($anodes->get_nodelist) {
+  my $tid = $alloc->getAttribute("task-id");
+  my $rid = $alloc->getAttribute("resource-id");
+  $allocations{$tid} .= "$rid ";
+}
+
+foreach my $task ($tasks->get_nodelist) {
+  my $taskid = $task->getAttribute('id');
+  my $taskd = $task->getAttribute('duration');
+  my $taskn = $task->getAttribute('name');
+  my $meeting = $task->getAttribute('meeting');
+  my $pnode = $task->getParentNode;
+  my $parentn = $pnode->getAttribute('name');
+  my $snode = $pnode->getParentNode;
+  my $supern = $snode->getAttribute('name');
+  my $taskdesc = $parentdesc = '';
+  if ($meeting eq 'true') {
+    $milestone = "-milestone";
+    if ($taskd eq '0') { $taskd = 1; } # milestone duration of 0 in later versions of ganttproject
+  } else {
+    $milestone = "";
+  }
+  if ($taskn =~ /(.*?),\s?(.*)$/) {
+    ($taskn,$taskdesc) = ($1, $2);
+    $taskn = "<a style='color:blue;' title='". $taskdesc ."'>$taskn</a>";
+  }
+  if ($parentn =~ /(.*?),\s?(.*)$/) {
+    ($parentn,$parentdesc) = ($1, $2);
+    $parentn = "<a style='color:blue;' title='". $parentdesc ."'>$parentn</a>";
+  }
+  if ($supern =~ /(.*?),\s?(.*)$/) {
+    ($supern,$superdesc) = ($1, $2);
+    $supern = "<a style='color:blue;' title='". $superdesc ."'>$supern</a>";
+  }
+  my $resnames = '';
+  if (exists $allocations{$taskid}) {
+    my @a = split(/ /, $allocations{$taskid});
+    my @b = ();
+    for my $i (@a) { push(@b, $resources{$i}); }
+    $resnames = join(', ',@b);
+  }
+  if ($resnames) {
+    $resnames = "<br /><span class='res'>-- $resnames</span>";
+  }
+  $bydate{$task->getAttribute('start')} .= "$taskd|$milestone|<span class='task-parent'>$supern: $parentn</span><br />$taskn$resnames|\t";
+}
+
+foreach my $tstart (sort keys %bydate) {
+  my @ary = split('\t',$bydate{$tstart});
+  for $item (@ary) {
+    my ($tsr,$isMilestone,$tsn) = split('\|',$item);
+    
+    # tabular boxed version
+    $sicon = "<td class='start-bar'>&#x25b6;</td>";
+    $eicon = "<td class='ellipsis-right'>&#x25b7; </td>";
+    $tdate = $tstart;
+    for ($i=1;$i<=$tsr;$i++) {
+      ($tsy,$tsm,$tsd) = split('-',$tdate);
+      if ($i==$tsr) { $eicon = "<td class='end-bar'>&nbsp;<!-- &#x25d6; --></td>"; }
+      $events{$tsy}{$tsm}{$tsd} .= "<table class='two-row-nowrap". $isMilestone ."'><tr>$sicon<td class='task-content'>$tsn</td>$eicon</tr></table>\n";
+      $sicon = "<td class='ellipsis-left'> &#x25b7;</td>";
+      $tdate = date_increment($tdate,1)
+    }
+
+    ## original simple text version
+    #$sicon = "<b>[&#x25ba;</b> ";
+    #$eicon = "...</span>";
+    #$tdate = $tstart;
+    #for ($i=1;$i<=$tsr;$i++) {
+    #  ($tsy,$tsm,$tsd) = split('-',$tdate);
+    #  if ($i==$tsr) { $eicon = " <b>]</b>"; }
+    #  $events{$tsy}{$tsm}{$tsd} .= "<span style='font:12px Arial,Monaco,Helvetica;'>$sicon $tsn $eicon</span><br />";
+    #  $sicon = "...";
+    #  $tdate = date_increment($tdate,1)
+    #}
+    
+  }
+}
+
+sub date_increment { # Uses package function Date::Calc::Add_Delta_Days to increment the day,
+                     # taking weekends into account. Sorry.. holidays aren't accounted for.
+                     # Dates are yyyy-mm-dd format.. same as ganttproject file.
+  my ($year,$mo,$dy) = split('-',$_[0]);
+  my $delta = $_[1];
+
+  if (Day_of_Week($year,$mo,$dy) == 5) { $delta += 2; }
+  if (Day_of_Week($year,$mo,$dy) == 6) { $delta += 1; }
+
+  ($year,$mo,$dy) = Add_Delta_Days($year,$mo,$dy, $delta);
+
+  $mo = sprintf("%02d", $mo);
+  $dy = sprintf("%02d", $dy);
+
+  return join('-',$year,$mo,$dy);
+
+}
+
+
+#
+# INITIALIZING SOME CALENDAR VALUES
+#
+
+# What's today?
+@now = localtime();
+if ($in{year} > 0) {
+  $year = $in{year};
+} else {
+  $year = $now[5]+1900;
+}
+$yr = substr($year,-2,2);
+$mo = $now[4]+1;
+$today = $now[3];
+$end = $yr.$mo.$today;
+$firstmonth = $mo;
+if ($in{start} > 0) {
+  $i=$in{start};
+} else {
+  $i=$firstmonth;
+}
+if ($in{months} > 0) {
+  $num_months = $in{months};
+} else {
+  $num_months = 3;
+}
+
+# Make a template we can use for each month
+sub create_cal {
+
+  my($y, $m ) = @_;
+  
+  $cal = new HTML::CalendarMonthSimple('year'=>$y,'month'=>$m);
+
+  $cal->saturday('Sat');
+  $cal->sunday('Sun');
+  $cal->weekdays('Mon','Tue','Wed','Thu','Fri');
+  $cal->border(1);
+  $cal->sharpborders(1);
+  $cal->cellheight(80);
+  $cal->bgcolor('#ffffff');
+  $cal->bordercolor('#999999');
+  $cal->contentcolor('#666666');
+  $cal->todaycolor('#ffcc33');
+  $cal->weekendcolor('#cccccc');
+  $cal->weekendheadercolor('#cccccc');
+  $cal->weekdayheadercolor('#cccccc');
+  $cal->weekendcellclass('weekend');
+  $cal->weekdaycellclass('weekday');
+  $cal->nowrap(1);
+
+}
+
+# Okay, here we go...
+
+#First the header
+$table_bgcolor = '#AADDCC';
+$oldnotes_bgcolor = '#CCFFEE';
+$font_string = 'font:12px Arial,Monaco,Helvetica;';
+$font_estring = 'font:9px Arial,Monaco,Helvetica;';
+
+print <<HEADER;
+<?xml version="1.0" encoding="utf-8"?>
+<html>
+ <head><title>Three months at a glance</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <style type="text/css">
+    <!--
+    BODY  {
+            font: normal 10pt Baskerville,'Times New Roman',Times,Geneva; color: black;
+    }
+    .start-bar {
+      border-left: 1px solid #000000;
+      text-align: left;
+      $font_estring;
+      padding: 0px; 
+      margin: 0px;
+    }
+    .weekend {
+      width: 2%;
+    }
+    .weekday {
+      width: 19%;
+    }
+    .end-bar   {
+      border-right: 1px solid #000000;
+      text-align: right;
+      $font_string;
+      padding: 0px;
+      margin: 0px;
+    }
+    .two-row-nowrap {
+      width: 96%;
+      border: 0px;
+      padding: 0px;
+      margin: 0px 0px 2px 0px;
+      $font_string;
+      background-color: #ffff99;
+    }
+    .two-row-nowrap-milestone {
+      width: 96%;
+      border: 0px;
+      padding: 0px;
+      margin: 0px 0px 2px 0px;
+      $font_string;
+      background-color: #0e0;
+    }
+    .ellipsis-left {
+      vertical-align: middle;
+      border: 0px;
+      $font_estring;
+      color:#777;
+      padding: 0px; 
+    }
+    .ellipsis-right { 
+      border: 0px;
+      $font_estring;
+      color:#777;
+      padding: 0px; 
+    }
+    .task-content { 
+      float:left;
+      border: 0px solid #000000;
+      $font_string;
+      padding: 3px; 
+    }
+    .task-parent {
+      font-size:11px;color:#666;
+    }
+    .res {
+      font-size:11px;color:#999;
+    }
+    .titl { border-left: 0px solid #000000;
+            /* border-top: 1px solid #000000; background-color: #ffffff; */
+            font: bold 18pt 'Gill Sans',Arial,Helvetica,Geneva;
+            line-height: 38pt;
+            padding-bottom: 12pt;
+    }
+    .tlnk { border-left: 0px solid #000000;
+            border-top: 1px solid #000000; background-color: #ffffff;
+            font: bold 10pt 'Gill Sans',Arial,Helvetica,Geneva;
+            text-align: right;
+    }
+    .nlnk { font: bold 8pt 'Gill Sans',Arial,Helvetica,Geneva;
+            color: #9900FF; text-decoration: none;
+            text-align: right;
+    }
+    .proj { border-left: 0px solid #000000;
+            $font_string;
+            padding-bottom: 8px; 
+            border-top: 0px solid #000000; background-color: $table_bgcolor;
+    }
+    .task { border-left: 0px solid #000000;
+            $font_string;
+            padding-bottom: 8px; 
+            border-top: 1px solid #000000; background-color: $table_bgcolor;
+    }
+    .time { border-right: 0px solid #000000; 
+            border-top: 1px solid #000000; background-color: $table_bgcolor;
+            $font_string;
+    }
+    .file { border-left: 0px solid #000000; 
+            $font_string;
+            padding-bottom: 12px; 
+            padding-right: 24px; 
+            border-right: 0px solid #000000; background-color: $table_bgcolor;
+    }
+    .arch { border-left: 0px solid #000000; 
+            padding-bottom: 12px; 
+            padding-right: 24px; 
+            border-right: 0px solid #000000; background-color: $oldnotes_bgcolor;
+            $font_string;
+    }
+    .log  { border-left: 0px solid #0000AA; 
+            padding-left: 0px; 
+            font: normal 8pt 'lucida console';
+            border-right: 0px solid #000000;
+    }
+    li   { padding-bottom: 12px; 
+    }
+    h3 {
+        font: bold 14pt 'Gill Sans',Arial,Helvetica,Geneva;
+    }
+    #dateselect td {
+      font-family:Arial;
+    }
+    .hdtxt {
+      font-family:Arial;
+    }
+    -->
+  </style>
+ </head>
+ <body>
+ <table cellpadding="3" cellspacing="0" width="100%">
+ <tr><td class="titl" style="vertical-align:top;">$project_name</td>
+     <td class="hdtxt" align="middle"><a href="$ganttproject_web">Link to Gantt Chart</a></td>
+     <td class="hdtxt" align="right" style="width:300px;">
+       <div style="border:solid 1px gray;text-align:left;"><ul>
+       <li>Current day indicated in orange.</li><li>Milestones indicated in green.</li><li>Tasks
+       can span days and they start and end with a vertical bar. Tasks generally align across days,
+       but misalign on days when another task starts or ends.</li></ul></div>
+     </td>
+ </tr></table>
+
+<div id="dateselect">
+<form type="GET" action="ganttcal">
+<table cellpadding="3" cellspacing="0" width="100%"><tr><td style="text-align:left;">
+<b>Display:</b> Year:
+<select name="year">
+HEADER
+
+for ($x=$year-2; $x<=$year+2; $x++) {
+  if ($x==$year) {
+    print qq(<option value="). $x .qq(" selected="selected">). $x .qq(</option>\n);
+  } else {
+    print qq(<option value="). $x .qq(">). $x .qq(</option>\n);
+  }
+}
+
+print <<HDR;
+</select>&nbsp;&nbsp;
+Starting month:
+<select name="start">
+HDR
+
+@mos =('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
+for ($x=1; $x<=12; $x++) {
+  if ($x==$i) {
+    print qq(<option value="). $x .qq(" selected="selected">). $mos[$x-1] .qq(</option>\n);
+  } else {
+    print qq(<option value="). $x .qq(">). $mos[$x-1] .qq(</option>\n);
+  }
+}
+
+print <<HDR;
+</select>&nbsp;&nbsp;
+Number of months:
+<select name="months">
+HDR
+
+# rather than make a long list of 12 months to select from, break it into groups of 3
+# (quarters), and the additional option of displaying only 1 month, too.
+for ($x=0; $x<=12; $x=$x+3) {
+  $x = 1 if $x==0;
+  if ($x >= $num_months-1 && $x <= $num_months+1) { # fuzzy match if specified on query line.
+    print qq(<option value="). $x .qq(" selected="selected">). $x .qq(</option>\n);
+  } else {
+    print qq(<option value="). $x .qq(">). $x .qq(</option>\n);
+  }
+  $x = 0 if $x == 1;
+}
+
+print <<HEADER;
+</select>&nbsp;&nbsp;
+<input type="submit" Value="Reload" />
+</td></tr></table></form></div>
+HEADER
+
+
+#
+# FINALLY, ADD EVENTS AND PRINT THE CALENDAR
+#
+  
+for (1..$num_months) {
+  $cal = ();
+  create_cal($year, $i);
+  $si = sprintf("%02d",$i);
+  foreach $j (keys %{ $events{$year}{$si} }) {
+    $sj = sprintf("%02d",$j);
+    $cal->addcontent($j,$events{$year}{$si}{$sj});
+    $cal->datecolor($j,'#ffffff') unless ($j == $today);
+  }
+  print $cal->as_HTML();
+  if ($i == 12) { $i = 0; $year = ++$year; }
+  ++$i;
+}
+
+print <<FOOTER;
+ </body>
+</html>
+FOOTER
+
+
+if ($DEBUG) {
+  print "<pre>\n";
+  foreach my $task (sort keys %bydate) {
+    print "$task => $bydate{$task}\n";
+  }
+  foreach my $item (sort keys %ERR) {
+    print "$item => $ERR{$item}\n";
+  }
+  print "</pre>\n";
+}
+
+
+# Okay, 4 1/2 hours to do the 3 month calendar. sheesh!
+# Plus another 5 hours to add the gantt chart features.

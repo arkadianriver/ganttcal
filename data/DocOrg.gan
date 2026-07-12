@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><project name="Our Documentation Organization" company="doc-co.org" webLink="http://localhost:8002/cgi-bin/ganttcal" view-date="2026-05-01" view-index="0" gantt-divider-location="538" resource-divider-location="301" version="3.3.3316" locale="en_US">
+    <description><![CDATA[The web link takes you to a monthly calendar showing all tasks]]></description>
+    <view zooming-state="default:8" id="gantt-chart">
+        <field id="tpd3" name="Name" width="295" order="0"/>
+        <field id="tpd4" name="Begin date" width="113" order="1"/>
+        <field id="tpd5" name="End date" width="114" order="2"/>
+        <field id="tpd15" name="Notes" width="20" order="3"/>
+        <option id="filter.completedTasks" value="false"/>
+        <option id="filter.dueTodayTasks" value="false"/>
+        <option id="filter.overdueTasks" value="false"/>
+        <option id="filter.inProgressTodayTasks" value="false"/>
+    </view>
+    <view id="resource-table">
+        <field id="0" name="Name" width="149" order="0"/>
+        <field id="1" name="Default role" width="148" order="1"/>
+    </view>
+    <!-- -->
+    <calendars>
+        <day-types>
+            <day-type id="0"/>
+            <day-type id="1"/>
+            <default-week id="1" name="default" sun="0" mon="0" tue="0" wed="0" thu="0" fri="0" sat="0"/>
+            <only-show-weekends value="false"/>
+            <overriden-day-types/>
+            <days/>
+        </day-types>
+    </calendars>
+    <tasks empty-milestones="true">
+        <taskproperties>
+            <taskproperty id="tpd0" name="type" type="default" valuetype="icon"/>
+            <taskproperty id="tpd1" name="priority" type="default" valuetype="icon"/>
+            <taskproperty id="tpd2" name="info" type="default" valuetype="icon"/>
+            <taskproperty id="tpd3" name="name" type="default" valuetype="text"/>
+            <taskproperty id="tpd4" name="begindate" type="default" valuetype="date"/>
+            <taskproperty id="tpd5" name="enddate" type="default" valuetype="date"/>
+            <taskproperty id="tpd6" name="duration" type="default" valuetype="int"/>
+            <taskproperty id="tpd7" name="completion" type="default" valuetype="int"/>
+            <taskproperty id="tpd8" name="coordinator" type="default" valuetype="text"/>
+            <taskproperty id="tpd9" name="predecessorsr" type="default" valuetype="text"/>
+        </taskproperties>
+        <task id="249" uid="1316691471b248d8a172730972f2f58e" name="OFF" color="#8cb6ce" meeting="false" start="2026-08-06" duration="3" complete="0" expand="true">
+            <task id="252" uid="7ac1d14ff9314051a53276297dceb08a" name="Holiday" color="#8cb6ce" meeting="false" start="2026-08-06" duration="3" complete="0" expand="true">
+                <task id="250" uid="717def7d3ae14b00bd96e36c650b36fe" name="Wine country" color="#8cb6ce" meeting="false" start="2026-08-06" duration="3" complete="0" expand="true"/>
+            </task>
+        </task>
+        <task id="418" uid="4748c6863e1849fb89ffa6d96fea9152" name="All teams" meeting="false" start="2026-06-01" duration="26" complete="0" expand="true">
+            <task id="396" uid="5d953518454a45aea9863276141ac9e0" name="Misc" color="#8cb6ce" meeting="false" start="2026-06-01" duration="26" complete="0" expand="true">
+                <task id="397" uid="ff8030f38a894d41aa21e967e6e8150b" name="Site luncheon" color="#8cb6ce" meeting="false" start="2026-06-26" duration="1" complete="0" expand="true"/>
+                <task id="413" uid="bebfdb87f95b4131aee7569d1bbcaf8c" name="Team retreat" color="#8cb6ce" meeting="false" start="2026-06-01" duration="3" complete="0" expand="true"/>
+            </task>
+        </task>
+        <task id="174" uid="2297934c24bc4f7391775c829181e389" name="Kay Team" color="#8cb6ce" meeting="false" start="2026-06-11" duration="113" complete="0" expand="true">
+            <task id="269" uid="4010a57f91f04a9989f8af496f43ae91" name="Site refresh" color="#8cb6ce" meeting="false" start="2026-06-11" duration="113" complete="0" expand="true">
+                <task id="322" uid="fad77981d9a24ae09b0b26fb052bfeab" name="1.1 Draft 2" color="#8cb6ce" meeting="false" start="2026-06-11" duration="3" complete="0" expand="true"/>
+                <task id="327" uid="5d1a27a27abd4107b66b177b349b9fa0" name="1.1 Review 2" color="#8cb6ce" meeting="false" start="2026-06-22" duration="3" complete="0" expand="false"/>
+                <task id="371" uid="aff24e056e094c0eaf056b865c55e6b7" name="1.1 update" color="#8cb6ce" meeting="true" start="2026-06-25" duration="0" complete="0" expand="true"/>
+                <task id="400" uid="641ee8943fc54e68bbd7c22337ad33aa" name="1.0 pack 12" color="#8cb6ce" meeting="true" start="2026-07-13" duration="0" complete="0" expand="true"/>
+                <task id="411" uid="90def1512f2745558bbb20135ea1890c" name="1.0 local 12" color="#8cb6ce" meeting="true" start="2026-08-20" duration="0" complete="0" expand="false"/>
+                <task id="416" uid="3dd1eab95e3b4de0a5a0e8e4d2a92cb8" name="1.0 docker 12" color="#8cb6ce" meeting="true" start="2026-10-02" duration="0" complete="0" expand="false"/>
+            </task>
+            <task id="312" uid="1ca72819162d47c2829d43775b9ee70b" name="PDFs" color="#8cb6ce" meeting="false" start="2026-07-02" duration="32" complete="0" expand="true">
+                <task id="319" uid="2b698c0db7284427a3314b1d167ea8ab" name="API Ref author" color="#8cb6ce" meeting="false" start="2026-07-20" duration="4" complete="0" expand="true"/>
+                <task id="364" uid="57005fb6533d4426b558a40d987ab1d8" name="API Ref draft ship" color="#8cb6ce" meeting="true" start="2026-07-02" duration="0" complete="0" expand="true"/>
+                <task id="366" uid="eddee347d3094d58a5dd70d572b3a658" name="NL ship 3 (FINAL)" color="#8cb6ce" meeting="true" start="2026-07-17" duration="0" complete="0" expand="false"/>
+                <task id="313" uid="2b2bec0e1b45468aba697b4eaba7a311" name="Publish API Ref" color="#8cb6ce" meeting="true" start="2026-07-27" duration="0" complete="0" expand="true"/>
+                <task id="321" uid="710ff83ee440455788ac1603ccf8b739" name="Test Sample Apps" color="#8cb6ce" meeting="false" start="2026-07-20" duration="4" complete="0" expand="false"/>
+                <task id="314" uid="dbd57e91d344487eaf7ee52b98c86d48" name="Publish Sample Apps" color="#8cb6ce" meeting="true" start="2026-07-27" duration="0" complete="0" expand="true"/>
+                <task id="315" uid="e1a6090a8ed74e92ac839aa66c682324" name="Publish GettingStarted" color="#8cb6ce" meeting="true" start="2026-07-27" duration="0" complete="0" expand="true"/>
+                <task id="368" uid="50b74d9b6c8943f4bc542e2e6ee4eafb" name="NL return prep" color="#8cb6ce" meeting="false" start="2026-07-31" duration="3" complete="0" expand="false"/>
+                <task id="370" uid="e65d1da7456b45e4ad498a1679caa832" name="NL upload" color="#8cb6ce" meeting="true" start="2026-08-03" duration="0" complete="0" expand="true"/>
+            </task>
+        </task>
+        <task id="159" uid="232f2738398549b6b2c7f24486673631" name="Jay Team" color="#8cb6ce" meeting="false" start="2026-07-17" duration="75" complete="0" expand="true">
+            <task id="10" uid="fd4e2774a3664548aad273bd9149ab90" name="Online help" color="#8cb6ce" meeting="false" start="2026-08-26" duration="20" complete="0" expand="true">
+                <task id="419" uid="08239b79529b4ef3848330d938fadad5" name="Review" meeting="false" start="2026-08-26" duration="5" complete="0" expand="true"/>
+                <task id="376" uid="c7cb5f54174d4ef8a769af5a973c5617" name="Revise" color="#8cb6ce" meeting="false" start="2026-09-02" duration="3" complete="0" expand="false"/>
+                <task id="225" uid="6cd870778fd9469f8cdd7bedab1724c8" name="Ship" color="#8cb6ce" meeting="true" start="2026-09-07" duration="0" complete="0" expand="true"/>
+                <task id="380" uid="d278783d61964e04b3402cc95210bc8e" name="Translation" color="#8cb6ce" meeting="false" start="2026-09-08" duration="7" complete="0" expand="true"/>
+            </task>
+            <task id="341" uid="98793de2912b4ba7a5757eec08967d38" name="Doc site" color="#8cb6ce" meeting="false" start="2026-07-17" duration="75" complete="0" expand="true">
+                <task id="401" uid="779650a195f1477dbfc90bceaabf7546" name="Test" color="#8cb6ce" meeting="false" start="2026-07-17" duration="2" complete="0" expand="true"/>
+                <task id="403" uid="d9589aaeec7f430ca34d56bef203acf2" name="Publish English" color="#8cb6ce" meeting="true" start="2026-07-20" duration="0" complete="0" expand="true"/>
+                <task id="343" uid="cb887cc6654d47dcbc72361044a6d0c2" name="Ship" color="#8cb6ce" meeting="false" start="2026-08-24" duration="3" complete="0" expand="true"/>
+                <task id="350" uid="e1709132238c45e2a2cddcadfa6edd27" name="Prepare NL, test cases, EN testing" color="#8cb6ce" meeting="false" start="2026-09-01" duration="4" complete="0" expand="true"/>
+                <task id="345" uid="caa9d6c0eaaa411091e44c4d4ce3fcfd" name="NL Testing" color="#8cb6ce" meeting="false" start="2026-09-21" duration="4" complete="0" expand="true"/>
+                <task id="348" uid="26f9401b795a46c38ba1544f2e0f1fd0" name="Publish NL" color="#8cb6ce" meeting="true" start="2026-09-30" duration="0" complete="0" expand="true"/>
+            </task>
+        </task>
+        <task id="271" uid="1138d3f74fff4499880b062cb8c4779c" name="Meg Team" color="#8cb6ce" meeting="false" start="2026-06-25" duration="102" complete="0" expand="true">
+            <task id="272" uid="66b8ea5ce88d4dd18826522b075b6498" name="Prod B" color="#8cb6ce" meeting="false" start="2026-07-16" duration="7" complete="0" expand="true">
+                <task id="333" uid="cf7a33152b904f30bb7b980470b2f990" name="Release notes &amp; msgs, see development contact" color="#8cb6ce" meeting="false" start="2026-07-16" duration="3" complete="0" expand="true"/>
+                <task id="280" uid="f9ad5a088cf34d1fb409f1ee3c0e4f4f" name="Test, See list of pubs for what to upload" color="#8cb6ce" meeting="false" start="2026-07-20" duration="2" complete="0" expand="true"/>
+                <task id="281" uid="bb37990186f34e9c84a2b8bb189b9bca" name="Publish" color="#8cb6ce" meeting="true" start="2026-07-23" duration="0" complete="0" expand="true"/>
+            </task>
+            <task id="273" uid="4ce9969d9e4e44e3b236bcc6b320d30b" name="Prod C" color="#8cb6ce" meeting="false" start="2026-06-25" duration="102" complete="0" expand="true">
+                <task id="392" uid="349a01251f9e42179961a269225ca238" name="Draft upload" color="#8cb6ce" meeting="true" start="2026-06-25" duration="0" complete="0" expand="true"/>
+                <task id="287" uid="39d16de95e9948d38f036bdffce53e25" name="Draft review" color="#8cb6ce" meeting="false" start="2026-06-29" duration="4" complete="0" expand="true"/>
+                <task id="289" uid="8f24a604052d47faad6d5f62e4515118" name="partial publish" color="#8cb6ce" meeting="true" start="2026-07-10" duration="0" complete="0" expand="true"/>
+                <task id="404" uid="f16ea24c3a484e6d8b69733c9b093b72" name="&lt;a href=&quot;https://github.com/arkadianriver/project-A&quot;&gt;Check return status&lt;/a&gt;" color="#8cb6ce" meeting="false" start="2026-07-16" duration="1" complete="0" expand="true"/>
+                <task id="395" uid="7fa863eb461942858fcfdbed1ab08b8e" name="Draft upload" color="#8cb6ce" meeting="true" start="2026-07-27" duration="0" complete="0" expand="false"/>
+                <task id="294" uid="8027efb32cb6496ca23d4d837198b3f7" name="Draft review" color="#8cb6ce" meeting="false" start="2026-07-30" duration="4" complete="0" expand="true"/>
+                <task id="296" uid="d2c958adcc6c42a889138b3b31566844" name="Publish EN" color="#8cb6ce" meeting="true" start="2026-08-21" duration="0" complete="0" expand="true"/>
+                <task id="298" uid="f78acd0d64f64e1d8e39ee41c1c958e1" name="Online help, create / publish on Sharepoint" color="#8cb6ce" meeting="true" start="2026-08-17" duration="0" complete="0" expand="false"/>
+                <task id="299" uid="bbb875db9fa841639ea728adce922dcb" name="NL Ship" color="#8cb6ce" meeting="true" start="2026-08-24" duration="0" complete="0" expand="false"/>
+                <task id="409" uid="ef09ca8bdf9f422bb5dca57647f8e599" name="NL return" color="#8cb6ce" meeting="true" start="2026-08-31" duration="0" complete="0" expand="true"/>
+                <task id="417" uid="332bf1df7ac042f497cad4a9a9c81839" name="Prod publish" color="#8cb6ce" meeting="true" start="2026-10-05" duration="0" complete="0" expand="true"/>
+            </task>
+        </task>
+        <task id="230" uid="66059918d59148e285cd0336624befc3" name="Tools" color="#8cb6ce" meeting="false" start="2026-07-08" duration="3" complete="0" expand="true">
+            <task id="232" uid="f6dd872dcabb4d2e95b2d3422378ba96" name="AI" color="#8cb6ce" meeting="false" start="2026-07-08" duration="3" complete="0" expand="true">
+                <task id="359" uid="dcec234e4d734b06a3c7cb510d00a114" name="Prep crewai" color="#8cb6ce" meeting="false" start="2026-07-08" duration="1" complete="0" expand="true"/>
+                <task id="399" uid="0a25e89243344057a2f0db4811db5edc" name="Load embeds" color="#8cb6ce" meeting="false" start="2026-07-09" duration="1" complete="0" expand="true"/>
+                <task id="233" uid="e185c60891094586b002336e8f0838a7" name="Fine tune search" color="#8cb6ce" meeting="false" start="2026-07-10" duration="1" complete="0" expand="true"/>
+            </task>
+        </task>
+    </tasks>
+    <resources>
+        <resource id="5" name="Meg" function="3" contacts="" phone=""/>
+        <resource id="6" name="Gary" function="3" contacts="" phone=""/>
+        <resource id="7" name="Michelle" function="0" contacts="" phone=""/>
+        <resource id="8" name="Translator" function="5" contacts="" phone=""/>
+        <resource id="9" name="Developer" function="4" contacts="" phone=""/>
+        <resource id="10" name="Development" function="4" contacts="" phone=""/>
+        <resource id="11" name="Jonah" function="2" contacts="" phone=""/>
+        <resource id="12" name="Katya" function="1" contacts="" phone=""/>
+        <resource id="13" name="Joyce" function="2" contacts="" phone=""/>
+        <resource id="14" name="Emma" function="2" contacts="" phone=""/>
+        <resource id="15" name="Lisa" function="0" contacts="" phone=""/>
+        <resource id="16" name="Jeff" function="3" contacts="" phone=""/>
+        <resource id="17" name="Luis" function="2" contacts="" phone=""/>
+        <resource id="18" name="Henri" function="2" contacts="" phone=""/>
+    </resources>
+    <allocations>
+        <allocation task-id="397" resource-id="5" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="413" resource-id="5" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="392" resource-id="5" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="395" resource-id="5" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="366" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="368" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="370" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="250" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="280" resource-id="6" function="3" responsible="false" load="100.0"/>
+        <allocation task-id="371" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="400" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="411" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="416" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="313" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="397" resource-id="6" function="3" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="6" function="3" responsible="false" load="100.0"/>
+        <allocation task-id="281" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="404" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="296" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="299" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="409" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="417" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="359" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="399" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="233" resource-id="6" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="327" resource-id="7" function="0" responsible="true" load="100.0"/>
+        <allocation task-id="397" resource-id="7" function="0" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="7" function="0" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="9" function="4" responsible="false" load="100.0"/>
+        <allocation task-id="333" resource-id="11" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="397" resource-id="11" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="11" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="397" resource-id="12" function="1" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="12" function="1" responsible="false" load="100.0"/>
+        <allocation task-id="319" resource-id="13" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="364" resource-id="13" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="315" resource-id="13" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="397" resource-id="13" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="13" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="322" resource-id="14" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="397" resource-id="14" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="14" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="287" resource-id="15" function="0" responsible="true" load="100.0"/>
+        <allocation task-id="294" resource-id="15" function="0" responsible="true" load="100.0"/>
+        <allocation task-id="397" resource-id="15" function="0" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="15" function="0" responsible="false" load="100.0"/>
+        <allocation task-id="401" resource-id="15" function="0" responsible="true" load="100.0"/>
+        <allocation task-id="419" resource-id="15" function="0" responsible="true" load="100.0"/>
+        <allocation task-id="350" resource-id="16" function="3" responsible="false" load="100.0"/>
+        <allocation task-id="397" resource-id="16" function="3" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="16" function="3" responsible="false" load="100.0"/>
+        <allocation task-id="403" resource-id="16" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="343" resource-id="16" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="348" resource-id="16" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="281" resource-id="16" function="3" responsible="false" load="100.0"/>
+        <allocation task-id="289" resource-id="16" function="3" responsible="true" load="100.0"/>
+        <allocation task-id="321" resource-id="17" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="314" resource-id="17" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="397" resource-id="17" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="17" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="376" resource-id="18" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="225" resource-id="18" function="2" responsible="true" load="100.0"/>
+        <allocation task-id="397" resource-id="18" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="413" resource-id="18" function="2" responsible="false" load="100.0"/>
+        <allocation task-id="298" resource-id="18" function="2" responsible="true" load="100.0"/>
+    </allocations>
+    <vacations/>
+    <previous/>
+    <roles roleset-name="Default"/>
+    <roles>
+        <role id="0" name="editor"/>
+        <role id="1" name="project manager"/>
+        <role id="2" name="writer"/>
+        <role id="3" name="toolsdev"/>
+        <role id="4" name="developer"/>
+        <role id="5" name="translator"/>
+    </roles>
+</project>

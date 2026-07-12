@@ -1,0 +1,13 @@
+
+services:
+  cgi-webserver:
+    build: .
+    container_name: ganttcal_cgi_server
+    ports:
+      - "8002:80"
+    volumes:
+      - ./cgi-bin:/usr/local/apache2/cgi-bin
+      - ./htdocs:/usr/local/apache2/htdocs
+      - ./data:/var/www/data:ro
+    restart: unless-stopped
+
